@@ -1,0 +1,458 @@
+
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ product.name }} — HavenHome | Furniture that Everyone Loves{% endblock %}
+{% block content %}
+
+<!-- Product Detail Hero Section -->
+<section style="
+  background: linear-gradient(135deg, #334155 0%, #475569 100%);
+  padding: 3rem 0;
+  color: white;
+">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem; text-align: center;">
+    <h1 style="
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: white;
+      letter-spacing: -1px;
+    ">{{ product.name }}</h1>
+    <p style="
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-bottom: 0.5rem;
+    ">{{ product.category }}</p>
+    <div style="
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+    ">
+      <span style="font-size: 0.9rem; opacity: 0.8;">SKU: {{ product.id }}</span>
+    </div>
+  </div>
+</section>
+
+<!-- Product Detail Content -->
+<section style="background: #f8fafc; padding: 4rem 0;">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+    <div style="
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    ">
+      <!-- Left Side - Typographic Product Placeholder -->
+      <div style="
+        background: white;
+        padding: 2rem;
+        border-radius: 20px;
+        box-shadow: 0 8px 40px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 2rem;
+      ">
+        <div style="
+          width: 100%;
+          height: 400px;
+          border-radius: 16px;
+          background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 12rem;
+          font-weight: 700;
+          color: #4f46e5;
+          position: relative;
+        ">
+          {{ product.name|first }}
+          
+          {% if product.stock <= 5 and product.stock > 0 %}
+            <div style="
+              position: absolute;
+              top: 1rem;
+              right: 1rem;
+              background: #f59e0b;
+              color: white;
+              padding: 0.5rem 1rem;
+              border-radius: 20px;
+              font-size: 0.8rem;
+              font-weight: 600;
+            ">Only {{ product.stock }} left!</div>
+          {% elif product.stock > 0 %}
+            <div style="
+              position: absolute;
+              top: 1rem;
+              right: 1rem;
+              background: #10b981;
+              color: white;
+              padding: 0.5rem 1rem;
+              border-radius: 20px;
+              font-size: 0.8rem;
+              font-weight: 600;
+            ">In Stock</div>
+          {% else %}
+            <div style="
+              position: absolute;
+              top: 1rem;
+              right: 1rem;
+              background: #ef4444;
+              color: white;
+              padding: 0.5rem 1rem;
+              border-radius: 20px;
+              font-size: 0.8rem;
+              font-weight: 600;
+            ">Out of Stock</div>
+          {% endif %}
+        </div>
+      </div>
+      
+      <!-- Right Side - Product Info -->
+      <div>
+        <div style="
+          background: white;
+          padding: 2.5rem;
+          border-radius: 20px;
+          box-shadow: 0 8px 40px rgba(0, 0, 0, 0.1);
+          margin-bottom: 2rem;
+        ">
+          <div style="margin-bottom: 2rem;">
+            <h2 style="
+              font-size: 2rem;
+              font-weight: 700;
+              color: #0f172a;
+              margin-bottom: 1rem;
+              line-height: 1.2;
+            ">Product Details</h2>
+            
+            <p style="
+              color: #475569;
+              font-size: 1.1rem;
+              line-height: 1.7;
+              margin-bottom: 1.5rem;
+            ">{{ product.description }}</p>
+            
+            <div style="
+              display: flex;
+              align-items: center;
+              gap: 1rem;
+              margin-bottom: 2rem;
+            ">
+              <span style="
+                font-size: 2.5rem;
+                font-weight: 700;
+                color: #334155;
+              ">${{ product.price }}</span>
+              
+              {% if product.stock > 0 %}
+                <span style="
+                  background: #dcfce7;
+                  color: #166534;
+                  padding: 0.5rem 1rem;
+                  border-radius: 20px;
+                  font-size: 0.9rem;
+                  font-weight: 600;
+                ">{{ product.stock }} available</span>
+              {% endif %}
+            </div>
+          </div>
+          
+          <!-- Action Buttons -->
+          <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+            {% if product.stock > 0 %}
+              <form action="/cart/add/{{ product.id }}/" method="post" style="flex: 1;">
+                {% csrf_token %}
+                <button type="submit" style="
+                  width: 100%;
+                  padding: 1rem 1.5rem;
+                  border: none;
+                  border-radius: 12px;
+                  font-size: 1.1rem;
+                  font-weight: 600;
+                  cursor: pointer;
+                  background: #334155;
+                  color: white;
+                  transition: all 0.3s ease;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  gap: 0.5rem;
+                " onmouseover="this.style.background='#1e293b'; this.style.transform='translateY(-2px)';" 
+                   onmouseout="this.style.background='#334155'; this.style.transform='translateY(0)';">
+                  🛒 Add to Cart
+                </button>
+              </form>
+              
+              <button onclick="openBuyNowModal()" style="
+                flex: 1;
+                padding: 1rem 1.5rem;
+                border: 2px solid #334155;
+                border-radius: 12px;
+                font-size: 1.1rem;
+                font-weight: 600;
+                cursor: pointer;
+                background: transparent;
+                color: #334155;
+                transition: all 0.3s ease;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.5rem;
+              " onmouseover="this.style.background='#334155'; this.style.color='white'; this.style.transform='translateY(-2px)';" 
+                 onmouseout="this.style.background='transparent'; this.style.color='#334155'; this.style.transform='translateY(0)';">
+                ⚡ Buy Now
+              </button>
+            {% else %}
+              <button disabled style="
+                width: 100%;
+                padding: 1rem 1.5rem;
+                border: none;
+                border-radius: 12px;
+                font-size: 1.1rem;
+                font-weight: 600;
+                background: #d1d5db;
+                color: #6b7280;
+                cursor: not-allowed;
+              ">Out of Stock</button>
+            {% endif %}
+          </div>
+          
+          <!-- Product Features -->
+          <div style="
+            padding-top: 2rem;
+            border-top: 1px solid #e2e8f0;
+          ">
+            <h3 style="
+              font-size: 1.2rem;
+              font-weight: 600;
+              color: #334155;
+              margin-bottom: 1rem;
+            ">Features & Benefits</h3>
+            
+            <div style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+              gap: 1rem;
+            ">
+              <div style="
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                padding: 1rem;
+                background: #f8fafc;
+                border-radius: 8px;
+              ">
+                <span style="font-size: 1.5rem;">✨</span>
+                <span style="color: #475569; font-size: 0.9rem;">Premium Quality</span>
+              </div>
+              
+              <div style="
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                padding: 1rem;
+                background: #f8fafc;
+                border-radius: 8px;
+              ">
+                <span style="font-size: 1.5rem;">🚚</span>
+                <span style="color: #475569; font-size: 0.9rem;">Free Delivery</span>
+              </div>
+              
+              <div style="
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                padding: 1rem;
+                background: #f8fafc;
+                border-radius: 8px;
+              ">
+                <span style="font-size: 1.5rem;">🛡️</span>
+                <span style="color: #475569; font-size: 0.9rem;">2 Year Warranty</span>
+              </div>
+              
+              <div style="
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                padding: 1rem;
+                background: #f8fafc;
+                border-radius: 8px;
+              ">
+                <span style="font-size: 1.5rem;">💫</span>
+                <span style="color: #475569; font-size: 0.9rem;">Easy Assembly</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Buy Now Modal -->
+<div id="buyNowModal" style="
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+">
+  <div style="
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    max-width: 480px;
+    width: 90%;
+    margin: auto;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  ">
+    <span onclick="closeBuyNowModal()" style="
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      font-size: 2rem;
+      cursor: pointer;
+      color: #64748b;
+      line-height: 1;
+    ">&times;</span>
+    
+    <h2 style="
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 1.5rem;
+      padding-right: 2rem;
+    ">Order {{ product.name }}</h2>
+    
+    <form method="post" action="/buy/{{ product.id }}/">
+      {% csrf_token %}
+      <input type="hidden" name="product_id" value="{{ product.id }}">
+      
+      <div style="margin-bottom: 1.2rem;">
+        <label style="
+          display: block;
+          font-weight: 600;
+          color: #334155;
+          margin-bottom: 0.5rem;
+        ">Your Name</label>
+        <input type="text" name="customer_name" required style="
+          width: 100%;
+          padding: 0.75rem;
+          border-radius: 8px;
+          border: 2px solid #e2e8f0;
+          font-size: 1rem;
+          transition: border-color 0.2s ease;
+        " onfocus="this.style.borderColor='#3498db';" onblur="this.style.borderColor='#e2e8f0';">
+      </div>
+      
+      <div style="margin-bottom: 1.2rem;">
+        <label style="
+          display: block;
+          font-weight: 600;
+          color: #334155;
+          margin-bottom: 0.5rem;
+        ">Phone Number</label>
+        <input type="text" name="customer_phone" required style="
+          width: 100%;
+          padding: 0.75rem;
+          border-radius: 8px;
+          border: 2px solid #e2e8f0;
+          font-size: 1rem;
+          transition: border-color 0.2s ease;
+        " onfocus="this.style.borderColor='#3498db';" onblur="this.style.borderColor='#e2e8f0';">
+      </div>
+      
+      <div style="margin-bottom: 1.5rem;">
+        <label style="
+          display: block;
+          font-weight: 600;
+          color: #334155;
+          margin-bottom: 0.5rem;
+        ">Delivery Address</label>
+        <textarea name="customer_address" required style="
+          width: 100%;
+          padding: 0.75rem;
+          border-radius: 8px;
+          border: 2px solid #e2e8f0;
+          font-size: 1rem;
+          resize: vertical;
+          min-height: 80px;
+          transition: border-color 0.2s ease;
+        " onfocus="this.style.borderColor='#3498db';" onblur="this.style.borderColor='#e2e8f0';"></textarea>
+      </div>
+      
+      <button type="submit" style="
+        width: 100%;
+        padding: 0.875rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        background: #334155;
+        color: white;
+        transition: all 0.2s ease;
+      " onmouseover="this.style.background='#1e293b'; this.style.transform='translateY(-1px)';" 
+         onmouseout="this.style.background='#334155'; this.style.transform='translateY(0)';">Place Order - ${{ product.price }}</button>
+    </form>
+  </div>
+</div>
+
+<script>
+function openBuyNowModal() {
+  document.getElementById('buyNowModal').style.display = 'flex';
+}
+
+function closeBuyNowModal() {
+  document.getElementById('buyNowModal').style.display = 'none';
+}
+
+window.onclick = function(event) {
+  var modal = document.getElementById('buyNowModal');
+  if (event.target == modal) {
+    closeBuyNowModal();
+  }
+}
+</script>
+
+<!-- Mobile responsive styles -->
+<style>
+@media (max-width: 1024px) {
+  .product-detail-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+  
+  .product-image-sticky {
+    position: static !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .product-hero h1 {
+    font-size: 2rem !important;
+  }
+  
+  .product-info-card {
+    padding: 1.5rem !important;
+  }
+  
+  .action-buttons {
+    flex-direction: column !important;
+  }
+  
+  .features-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,358 @@
+
+{% extends "base.html" %}
+{% block title %}My Orders — HavenHome | Furniture that Everyone Loves{% endblock %}
+{% block content %}
+
+<!-- Orders Hero Section -->
+<section style="
+  background: linear-gradient(135deg, #334155 0%, #475569 100%);
+  padding: 3rem 0;
+  color: white;
+  text-align: center;
+">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+    <h1 style="
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: white;
+      letter-spacing: -1px;
+    ">My Orders</h1>
+    <p style="
+      font-size: 1.1rem;
+      opacity: 0.9;
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.6;
+    ">Track your furniture orders and delivery status</p>
+  </div>
+</section>
+
+<!-- Orders Content -->
+<section style="background: #f8fafc; padding: 4rem 0; min-height: 60vh;">
+  <div style="max-width: 1000px; margin: 0 auto; padding: 0 2rem;">
+    
+    {% if orders %}
+      <div style="
+        display: grid;
+        gap: 1.5rem;
+      ">
+        {% for o in orders %}
+          <div style="
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
+          ">
+            <div style="
+              display: grid;
+              grid-template-columns: 1fr auto;
+              gap: 1.5rem;
+              align-items: start;
+            ">
+              <!-- Order Details -->
+              <div>
+                <div style="
+                  display: flex;
+                  align-items: center;
+                  gap: 1rem;
+                  margin-bottom: 1rem;
+                ">
+                  <h3 style="
+                    font-size: 1.25rem;
+                    font-weight: 600;
+                    color: #334155;
+                    margin: 0;
+                  ">{{ o.product.name }}</h3>
+                  
+                  {% if o.status == 'P' %}
+                    <span style="
+                      padding: 0.25rem 0.75rem;
+                      background: #fef3c7;
+                      color: #92400e;
+                      border-radius: 20px;
+                      font-size: 0.8rem;
+                      font-weight: 500;
+                      text-transform: uppercase;
+                      letter-spacing: 0.5px;
+                    ">⏳ Pending</span>
+                  {% elif o.status == 'S' %}
+                    <span style="
+                      padding: 0.25rem 0.75rem;
+                      background: #dbeafe;
+                      color: #1e40af;
+                      border-radius: 20px;
+                      font-size: 0.8rem;
+                      font-weight: 500;
+                      text-transform: uppercase;
+                      letter-spacing: 0.5px;
+                    ">🚚 Shipped</span>
+                  {% else %}
+                    <span style="
+                      padding: 0.25rem 0.75rem;
+                      background: #dcfce7;
+                      color: #166534;
+                      border-radius: 20px;
+                      font-size: 0.8rem;
+                      font-weight: 500;
+                      text-transform: uppercase;
+                      letter-spacing: 0.5px;
+                    ">✅ Delivered</span>
+                  {% endif %}
+                </div>
+                
+                <div style="
+                  display: grid;
+                  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                  gap: 1rem;
+                  margin-bottom: 1rem;
+                ">
+                  <div>
+                    <div style="color: #64748b; font-size: 0.85rem; margin-bottom: 0.25rem;">Quantity</div>
+                    <div style="font-weight: 600; color: #334155;">{{ o.quantity }} piece{{ o.quantity|pluralize }}</div>
+                  </div>
+                  
+                  <div>
+                    <div style="color: #64748b; font-size: 0.85rem; margin-bottom: 0.25rem;">Total Price</div>
+                    <div style="font-weight: 700; color: #334155; font-size: 1.1rem;">₹{{ o.total_price }}</div>
+                  </div>
+                  
+                  <div>
+                    <div style="color: #64748b; font-size: 0.85rem; margin-bottom: 0.25rem;">Order Date</div>
+                    <div style="font-weight: 500; color: #334155;">{{ o.created_at|date:"M d, Y" }}</div>
+                  </div>
+                </div>
+                
+                <!-- Order Actions -->
+                <div style="
+                  display: flex;
+                  gap: 0.75rem;
+                  flex-wrap: wrap;
+                ">
+                  {% if o.status == 'P' %}
+                    <button style="
+                      padding: 0.5rem 1rem;
+                      background: #fee2e2;
+                      color: #dc2626;
+                      border: 1px solid #fecaca;
+                      border-radius: 6px;
+                      font-size: 0.85rem;
+                      cursor: pointer;
+                      transition: all 0.2s ease;
+                    " onmouseover="this.style.background='#fecaca'" onmouseout="this.style.background='#fee2e2'">
+                      Cancel Order
+                    </button>
+                  {% endif %}
+                  
+                  <button style="
+                    padding: 0.5rem 1rem;
+                    background: #f8fafc;
+                    color: #475569;
+                    border: 1px solid #e2e8f0;
+                    border-radius: 6px;
+                    font-size: 0.85rem;
+                    cursor: pointer;
+                    transition: all 0.2s ease;
+                  " onmouseover="this.style.background='#f1f5f9'; this.style.borderColor='#cbd5e1'" 
+                     onmouseout="this.style.background='#f8fafc'; this.style.borderColor='#e2e8f0'">
+                    Track Order
+                  </button>
+                  
+                  {% if o.status == 'D' %}
+                    <button style="
+                      padding: 0.5rem 1rem;
+                      background: #eff6ff;
+                      color: #2563eb;
+                      border: 1px solid #dbeafe;
+                      border-radius: 6px;
+                      font-size: 0.85rem;
+                      cursor: pointer;
+                      transition: all 0.2s ease;
+                    " onmouseover="this.style.background='#dbeafe'" onmouseout="this.style.background='#eff6ff'">
+                      Reorder
+                    </button>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <!-- Product Image -->
+              <div style="
+                width: 120px;
+                height: 120px;
+                background: #f8fafc;
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+                border: 1px solid #e2e8f0;
+              ">
+                {% if o.product.image %}
+                  <img src="{{ o.product.image.url }}" alt="{{ o.product.name }}" style="
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                  ">
+                {% else %}
+                  <div style="
+                    font-size: 2rem;
+                    color: #94a3b8;
+                  ">🪑</div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+      
+      <!-- Order Summary -->
+      <div style="
+        background: white;
+        padding: 2rem;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e2e8f0;
+        margin-top: 2rem;
+      ">
+        <h3 style="
+          font-size: 1.2rem;
+          font-weight: 600;
+          color: #334155;
+          margin-bottom: 1rem;
+        ">Order Summary</h3>
+        
+        <div style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+          gap: 1.5rem;
+        ">
+          <div style="text-align: center;">
+            <div style="
+              font-size: 1.8rem;
+              font-weight: 700;
+              color: #334155;
+              margin-bottom: 0.25rem;
+            ">{{ orders|length }}</div>
+            <div style="color: #64748b; font-size: 0.9rem;">Total Orders</div>
+          </div>
+          
+          <div style="text-align: center;">
+            <div style="
+              font-size: 1.8rem;
+              font-weight: 700;
+              color: #10b981;
+              margin-bottom: 0.25rem;
+            ">{{ orders|length }}</div>
+            <div style="color: #64748b; font-size: 0.9rem;">Items Ordered</div>
+          </div>
+          
+          <div style="text-align: center;">
+            <div style="
+              font-size: 1.8rem;
+              font-weight: 700;
+              color: #f59e0b;
+              margin-bottom: 0.25rem;
+            ">₹{% widthratio orders.0.total_price 1 1000 %}</div>
+            <div style="color: #64748b; font-size: 0.9rem;">Total Spent</div>
+          </div>
+        </div>
+      </div>
+    
+    {% else %}
+      <!-- Empty State -->
+      <div style="
+        text-align: center;
+        padding: 4rem 2rem;
+      ">
+        <div style="
+          width: 120px;
+          height: 120px;
+          background: #f8fafc;
+          border-radius: 50%;
+          margin: 0 auto 2rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 3rem;
+        ">📦</div>
+        
+        <h2 style="
+          font-size: 1.5rem;
+          font-weight: 600;
+          color: #334155;
+          margin-bottom: 1rem;
+        ">No Orders Yet</h2>
+        
+        <p style="
+          color: #64748b;
+          margin-bottom: 2rem;
+          max-width: 400px;
+          margin-left: auto;
+          margin-right: auto;
+          line-height: 1.6;
+        ">You haven't placed any orders yet. Explore our beautiful furniture collection and find pieces you love.</p>
+        
+        <a href="/shop/" style="
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          padding: 1rem 2rem;
+          background: linear-gradient(135deg, #334155, #475569);
+          color: white;
+          text-decoration: none;
+          border-radius: 8px;
+          font-weight: 600;
+          font-size: 1.05rem;
+          transition: all 0.2s ease;
+        " onmouseover="this.style.transform='translateY(-1px)'; this.style.boxShadow='0 4px 12px rgba(51, 65, 85, 0.3)'"
+           onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+          🛍️ Start Shopping
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Mobile responsive styles -->
+<style>
+@media (max-width: 768px) {
+  .orders-hero h1 {
+    font-size: 2rem !important;
+  }
+  
+  .order-card-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+  
+  .order-details-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  
+  .order-actions {
+    flex-direction: column !important;
+  }
+  
+  .order-summary-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  
+  .product-image {
+    width: 80px !important;
+    height: 80px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .order-details-grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .order-summary-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+</style>
+
+{% endblock %}

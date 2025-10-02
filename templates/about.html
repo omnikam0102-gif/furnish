@@ -1,0 +1,443 @@
+
+{% extends "base.html" %}
+{% load static %}
+{% block title %}About Us — HavenHome | Furniture that Everyone Loves{% endblock %}
+{% block content %}
+
+<!-- About Hero Section -->
+<section style="
+  background: linear-gradient(135deg, #334155 0%, #475569 100%);
+  padding: 4rem 0;
+  color: white;
+  text-align: center;
+">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+    <h1 style="
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: white;
+      letter-spacing: -1px;
+    ">Our Story</h1>
+    <p style="
+      font-size: 1.25rem;
+      opacity: 0.9;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.7;
+    ">HavenHome has been crafting exceptional furniture since 1993. We believe everyone deserves a home filled with beautiful, functional pieces that bring joy and comfort to daily life.</p>
+  </div>
+</section>
+
+<!-- Company Overview -->
+<section style="background: #f8fafc; padding: 4rem 0;">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+    <div style="
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-bottom: 4rem;
+    ">
+      <div>
+        <h2 style="
+          font-size: 2.5rem;
+          font-weight: 700;
+          color: #334155;
+          margin-bottom: 1.5rem;
+          line-height: 1.2;
+        ">Who We Are</h2>
+        <p style="
+          color: #475569;
+          font-size: 1.1rem;
+          line-height: 1.8;
+          margin-bottom: 1.5rem;
+        ">Danish multinational conglomerate that designs and sells ready-to-assemble furniture, kitchen appliances, decoration, home accessories, among other useful goods and occasionally home services.</p>
+        <p style="
+          color: #475569;
+          font-size: 1.1rem;
+          line-height: 1.8;
+          margin-bottom: 2rem;
+        ">Founded in Denmark in 1993 by 17-year-old Herman HavenHome, our company has grown to become the world's largest furniture retailer since 2008, serving millions of customers worldwide with quality, affordable furniture solutions.</p>
+        
+        <div style="
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 1.5rem;
+          margin-top: 2rem;
+        ">
+          <div style="text-align: center;">
+            <div style="
+              font-size: 2rem;
+              font-weight: 700;
+              color: #334155;
+              margin-bottom: 0.5rem;
+            ">30+</div>
+            <div style="color: #64748b; font-size: 0.9rem;">Years of Experience</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="
+              font-size: 2rem;
+              font-weight: 700;
+              color: #334155;
+              margin-bottom: 0.5rem;
+            ">50M+</div>
+            <div style="color: #64748b; font-size: 0.9rem;">Happy Customers</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="
+              font-size: 2rem;
+              font-weight: 700;
+              color: #334155;
+              margin-bottom: 0.5rem;
+            ">500+</div>
+            <div style="color: #64748b; font-size: 0.9rem;">Stores Worldwide</div>
+          </div>
+        </div>
+      </div>
+      
+      <div style="
+        background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+        padding: 2rem;
+        border-radius: 20px;
+        box-shadow: 0 8px 40px rgba(0, 0, 0, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      ">
+        <div style="
+          font-size: 8rem;
+          font-weight: 700;
+          color: #4f46e5;
+          opacity: 0.8;
+          transform: rotate(-15deg);
+        ">F</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Our Values -->
+<section style="background: white; padding: 4rem 0;">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+    <div style="text-align: center; margin-bottom: 3rem;">
+      <h2 style="
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #334155;
+        margin-bottom: 1rem;
+      ">Our Values</h2>
+      <p style="
+        color: #64748b;
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto;
+        line-height: 1.6;
+      ">These core principles guide everything we do, from design to customer service.</p>
+    </div>
+    
+    <div style="
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    ">
+      <!-- Sustainability -->
+      <div style="
+        background: #f8fafc;
+        padding: 2rem;
+        border-radius: 16px;
+        text-align: center;
+        border: 1px solid #e2e8f0;
+        transition: all 0.3s ease;
+      " onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 25px rgba(0, 0, 0, 0.1)';" 
+         onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+        <div style="
+          width: 80px;
+          height: 80px;
+          background: linear-gradient(135deg, #10b981, #059669);
+          border-radius: 50%;
+          margin: 0 auto 1.5rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 2rem;
+        ">🌱</div>
+        <h3 style="
+          font-size: 1.3rem;
+          font-weight: 600;
+          color: #334155;
+          margin-bottom: 1rem;
+        ">Sustainability</h3>
+        <p style="
+          color: #64748b;
+          line-height: 1.6;
+        ">We source responsibly and build for longevity, ensuring every piece is made to last and kind to our planet. Our commitment to sustainable practices drives innovation in materials and manufacturing.</p>
+      </div>
+      
+      <!-- Craftsmanship -->
+      <div style="
+        background: #f8fafc;
+        padding: 2rem;
+        border-radius: 16px;
+        text-align: center;
+        border: 1px solid #e2e8f0;
+        transition: all 0.3s ease;
+      " onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 25px rgba(0, 0, 0, 0.1)';" 
+         onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+        <div style="
+          width: 80px;
+          height: 80px;
+          background: linear-gradient(135deg, #f59e0b, #d97706);
+          border-radius: 50%;
+          margin: 0 auto 1.5rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 2rem;
+        ">🔨</div>
+        <h3 style="
+          font-size: 1.3rem;
+          font-weight: 600;
+          color: #334155;
+          margin-bottom: 1rem;
+        ">Expert Craftsmanship</h3>
+        <p style="
+          color: #64748b;
+          line-height: 1.6;
+        ">Our skilled artisans blend traditional techniques with modern innovation, creating furniture that is both beautiful and functional. Every detail is carefully considered and expertly executed.</p>
+      </div>
+      
+      <!-- Design -->
+      <div style="
+        background: #f8fafc;
+        padding: 2rem;
+        border-radius: 16px;
+        text-align: center;
+        border: 1px solid #e2e8f0;
+        transition: all 0.3s ease;
+      " onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 25px rgba(0, 0, 0, 0.1)';" 
+         onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+        <div style="
+          width: 80px;
+          height: 80px;
+          background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+          border-radius: 50%;
+          margin: 0 auto 1.5rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 2rem;
+        ">✨</div>
+        <h3 style="
+          font-size: 1.3rem;
+          font-weight: 600;
+          color: #334155;
+          margin-bottom: 1rem;
+        ">Timeless Design</h3>
+        <p style="
+          color: #64748b;
+          line-height: 1.6;
+        ">We believe in creating pieces that transcend trends, offering lasting style for every home. Our designs are both contemporary and classic, ensuring they'll look great for years to come.</p>
+      </div>
+      
+      <!-- Quality -->
+      <div style="
+        background: #f8fafc;
+        padding: 2rem;
+        border-radius: 16px;
+        text-align: center;
+        border: 1px solid #e2e8f0;
+        transition: all 0.3s ease;
+      " onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 25px rgba(0, 0, 0, 0.1)';" 
+         onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+        <div style="
+          width: 80px;
+          height: 80px;
+          background: linear-gradient(135deg, #ef4444, #dc2626);
+          border-radius: 50%;
+          margin: 0 auto 1.5rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 2rem;
+        ">🏆</div>
+        <h3 style="
+          font-size: 1.3rem;
+          font-weight: 600;
+          color: #334155;
+          margin-bottom: 1rem;
+        ">Premium Quality</h3>
+        <p style="
+          color: #64748b;
+          line-height: 1.6;
+        ">Quality is never compromised. From material selection to final finishing, we maintain the highest standards to ensure every piece meets our rigorous quality requirements.</p>
+      </div>
+      
+      <!-- Customer Focus -->
+      <div style="
+        background: #f8fafc;
+        padding: 2rem;
+        border-radius: 16px;
+        text-align: center;
+        border: 1px solid #e2e8f0;
+        transition: all 0.3s ease;
+      " onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 25px rgba(0, 0, 0, 0.1)';" 
+         onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+        <div style="
+          width: 80px;
+          height: 80px;
+          background: linear-gradient(135deg, #06b6d4, #0891b2);
+          border-radius: 50%;
+          margin: 0 auto 1.5rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 2rem;
+        ">💙</div>
+        <h3 style="
+          font-size: 1.3rem;
+          font-weight: 600;
+          color: #334155;
+          margin-bottom: 1rem;
+        ">Customer Happiness</h3>
+        <p style="
+          color: #64748b;
+          line-height: 1.6;
+        ">Your satisfaction is our priority. We're committed to providing exceptional service, from helping you choose the right pieces to ensuring they arrive perfectly at your home.</p>
+      </div>
+      
+      <!-- Innovation -->
+      <div style="
+        background: #f8fafc;
+        padding: 2rem;
+        border-radius: 16px;
+        text-align: center;
+        border: 1px solid #e2e8f0;
+        transition: all 0.3s ease;
+      " onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 25px rgba(0, 0, 0, 0.1)';" 
+         onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+        <div style="
+          width: 80px;
+          height: 80px;
+          background: linear-gradient(135deg, #ec4899, #db2777);
+          border-radius: 50%;
+          margin: 0 auto 1.5rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 2rem;
+        ">🚀</div>
+        <h3 style="
+          font-size: 1.3rem;
+          font-weight: 600;
+          color: #334155;
+          margin-bottom: 1rem;
+        ">Innovation</h3>
+        <p style="
+          color: #64748b;
+          line-height: 1.6;
+        ">We continuously explore new materials, techniques, and designs to stay at the forefront of furniture innovation while maintaining our commitment to quality and sustainability.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Call to Action -->
+<section style="
+  background: linear-gradient(135deg, #334155 0%, #475569 100%);
+  padding: 4rem 0;
+  color: white;
+  text-align: center;
+">
+  <div style="max-width: 800px; margin: 0 auto; padding: 0 2rem;">
+    <h2 style="
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: white;
+    ">Ready to Transform Your Space?</h2>
+    <p style="
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    ">Discover our collection of beautifully crafted furniture pieces that combine style, comfort, and quality. Let us help you create the home of your dreams.</p>
+    
+    <div style="
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    ">
+      <a href="/shop/" style="
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 1rem 2rem;
+        background: white;
+        color: #334155;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.2s ease;
+      " onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 25px rgba(255, 255, 255, 0.2)';" 
+         onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+        🛍️ Shop Now
+      </a>
+      
+      <a href="/contact/" style="
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 1rem 2rem;
+        background: transparent;
+        color: white;
+        text-decoration: none;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.2s ease;
+      " onmouseover="this.style.background='rgba(255, 255, 255, 0.1)'; this.style.borderColor='rgba(255, 255, 255, 0.5)';" 
+         onmouseout="this.style.background='transparent'; this.style.borderColor='rgba(255, 255, 255, 0.3)';">
+        💬 Contact Us
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Mobile responsive styles -->
+<style>
+@media (max-width: 1024px) {
+  .about-overview-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-hero h1 {
+    font-size: 2.2rem !important;
+  }
+  
+  .values-grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .cta-actions {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+}
+</style>
+{% endblock %}

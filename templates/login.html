@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% block title %}Login — HavenHome | Furniture that Everyone Loves{% endblock %}
+{% block content %}
+
+<!-- Login Hero Section -->
+<section style="
+  background: linear-gradient(135deg, #334155 0%, #475569 100%);
+  padding: 3rem 0;
+  color: white;
+  text-align: center;
+">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+    <h1 style="
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: white;
+      letter-spacing: -1px;
+    ">Welcome Back</h1>
+    <p style="
+      font-size: 1.1rem;
+      opacity: 0.9;
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.6;
+    ">Sign in to your account to continue shopping and access your orders.</p>
+  </div>
+</section>
+
+<!-- Login Form -->
+<section style="background: #f8fafc; padding: 4rem 0; min-height: 60vh;">
+  <div style="max-width: 500px; margin: 0 auto; padding: 0 2rem;">
+    <div style="
+      background: white;
+      padding: 3rem;
+      border-radius: 20px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.1);
+    ">
+      <div style="text-align: center; margin-bottom: 2.5rem;">
+        <h2 style="
+          font-size: 1.8rem;
+          font-weight: 600;
+          color: #334155;
+          margin-bottom: 0.5rem;
+        ">Sign In</h2>
+        <p style="color: #64748b;">Enter your credentials to access your account</p>
+      </div>
+
+      <form method="post" action="?next={{ request.GET.next }}" style="display: flex; flex-direction: column; gap: 1.5rem;">
+        {% csrf_token %}
+        
+        <div>
+          <label for="username" style="
+            display: block;
+            font-weight: 500;
+            color: #334155;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+          ">Username or Email</label>
+          <input 
+            id="username" 
+            name="username" 
+            type="text"
+            required 
+            style="
+              width: 100%;
+              padding: 0.875rem 1rem;
+              border: 2px solid #e2e8f0;
+              border-radius: 8px;
+              font-size: 1rem;
+              transition: all 0.2s ease;
+              box-sizing: border-box;
+            "
+            onfocus="this.style.borderColor='#334155'; this.style.boxShadow='0 0 0 3px rgba(51, 65, 85, 0.1)'"
+            onblur="this.style.borderColor='#e2e8f0'; this.style.boxShadow='none'"
+            placeholder="Enter your username or email"
+          >
+        </div>
+
+        <div>
+          <label for="password" style="
+            display: block;
+            font-weight: 500;
+            color: #334155;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+          ">Password</label>
+          <input 
+            id="password" 
+            name="password" 
+            type="password" 
+            required 
+            style="
+              width: 100%;
+              padding: 0.875rem 1rem;
+              border: 2px solid #e2e8f0;
+              border-radius: 8px;
+              font-size: 1rem;
+              transition: all 0.2s ease;
+              box-sizing: border-box;
+            "
+            onfocus="this.style.borderColor='#334155'; this.style.boxShadow='0 0 0 3px rgba(51, 65, 85, 0.1)'"
+            onblur="this.style.borderColor='#e2e8f0'; this.style.boxShadow='none'"
+            placeholder="Enter your password"
+          >
+        </div>
+
+        <div style="
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-top: 0.5rem;
+        ">
+          <label style="display: flex; align-items: center; gap: 0.5rem; color: #64748b; font-size: 0.9rem;">
+            <input type="checkbox" style="margin: 0;">
+            Remember me
+          </label>
+          <a href="#" style="
+            color: #334155;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+          " onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">
+            Forgot password?
+          </a>
+        </div>
+
+        <button 
+          type="submit" 
+          style="
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #334155, #475569);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 1rem;
+          "
+          onmouseover="this.style.transform='translateY(-1px)'; this.style.boxShadow='0 4px 12px rgba(51, 65, 85, 0.3)'"
+          onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'"
+        >
+          Sign In
+        </button>
+      </form>
+
+      <div style="
+        text-align: center;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid #e2e8f0;
+      ">
+        <p style="color: #64748b; margin-bottom: 1rem;">Don't have an account?</p>
+        <a href="{% url 'register' %}" style="
+          display: inline-block;
+          padding: 0.75rem 1.5rem;
+          background: #f8fafc;
+          color: #334155;
+          text-decoration: none;
+          border-radius: 8px;
+          font-weight: 500;
+          border: 1px solid #e2e8f0;
+          transition: all 0.2s ease;
+        " onmouseover="this.style.background='#f1f5f9'; this.style.borderColor='#cbd5e1'" 
+           onmouseout="this.style.background='#f8fafc'; this.style.borderColor='#e2e8f0'">
+          Create Account
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mobile responsive styles -->
+<style>
+@media (max-width: 768px) {
+  .login-hero h1 {
+    font-size: 2rem !important;
+  }
+  
+  .login-form {
+    padding: 2rem !important;
+  }
+  
+  .remember-forgot {
+    flex-direction: column !important;
+    gap: 1rem !important;
+    align-items: flex-start !important;
+  }
+}
+</style>
+
+{% endblock %}

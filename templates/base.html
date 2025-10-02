@@ -1,0 +1,77 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}HavenHome — Furniture that Everyone Loves{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}?v=2.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <a href="/" class="brand">HavenHome</a>
+      
+      <!-- Mobile menu button -->
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/shop/">Furniture</a></li>
+        <li><a href="/contact/">Contact us</a></li>
+        <li><a href="/accounts/login/">Sign</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <a class="cart" href="/cart/" aria-label="Cart">
+          🛒 <span class="cart-count" aria-live="polite">{{ cart_count }}</span>
+        </a>
+        {% if user.is_authenticated %}
+          <form method="post" action="/accounts/logout/" style="margin: 0;">
+            {% csrf_token %}
+            <button class="btn ghost" type="submit">Logout</button>
+          </form>
+        {% else %}
+          <a class="btn btn-primary" href="/accounts/login/">Login</a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+
+  <script>
+    function toggleMobileMenu() {
+      const navLinks = document.getElementById('navLinks');
+      navLinks.classList.toggle('show');
+    }
+    
+    // Close mobile menu when clicking on a link
+    document.addEventListener('DOMContentLoaded', function() {
+      const navLinks = document.querySelectorAll('.nav-links a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          document.getElementById('navLinks').classList.remove('show');
+        });
+      });
+    });
+  </script>
+
+  <main role="main">
+    {% for message in messages %}
+      <div class="flash">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <p>&copy; 2025 HavenHome Design Systems BV - 1993 - 2024</p>
+    </div>
+  </footer>
+</body>
+</html>

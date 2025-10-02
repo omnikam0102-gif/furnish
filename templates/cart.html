@@ -1,0 +1,372 @@
+
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Your Cart — HavenHome | Furniture that Everyone Loves{% endblock %}
+{% block content %}
+
+<!-- Cart Hero Section -->
+<section style="
+  background: linear-gradient(135deg, #334155 0%, #475569 100%);
+  padding: 3rem 0;
+  color: white;
+  text-align: center;
+">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+    <h1 style="
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: white;
+      letter-spacing: -1px;
+    ">Your Shopping Cart</h1>
+    <p style="
+      font-size: 1.1rem;
+      opacity: 0.9;
+    ">Review your selected items and proceed to checkout</p>
+  </div>
+</section>
+
+<!-- Cart Content Section -->
+<section style="background: #f8fafc; padding: 4rem 0; min-height: 60vh;">
+  <div style="max-width: 1000px; margin: 0 auto; padding: 0 2rem;">
+    {% if items %}
+      <!-- Cart Items -->
+      <div style="
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        padding: 2rem;
+        margin-bottom: 2rem;
+      ">
+        <h2 style="
+          font-size: 1.5rem;
+          font-weight: 600;
+          color: #0f172a;
+          margin-bottom: 2rem;
+          padding-bottom: 1rem;
+          border-bottom: 1px solid #e2e8f0;
+        ">Cart Items ({{ items|length }})</h2>
+        
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          {% for item in items %}
+          <div style="
+            display: grid;
+            grid-template-columns: 100px 1fr auto auto auto;
+            gap: 1.5rem;
+            align-items: center;
+            padding: 1.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background: #f8fafc;
+            transition: all 0.2s ease;
+          " onmouseover="this.style.background='#f1f5f9'; this.style.borderColor='#cbd5e1';" 
+             onmouseout="this.style.background='#f8fafc'; this.style.borderColor='#e2e8f0';">
+            
+            <!-- Typographic Product Placeholder -->
+            <div style="
+              width: 100px;
+              height: 80px;
+              border-radius: 8px;
+              background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 2.5rem;
+              font-weight: 700;
+              color: #4f46e5;
+            ">
+              {{ item.product.name|first }}
+            </div>
+            
+            <!-- Product Details -->
+            <div>
+              <h3 style="
+                font-size: 1.1rem;
+                font-weight: 600;
+                color: #0f172a;
+                margin-bottom: 0.25rem;
+              ">{{ item.product.name }}</h3>
+              <p style="
+                color: #64748b;
+                font-size: 0.9rem;
+                margin-bottom: 0.5rem;
+              ">{{ item.product.category }}</p>
+              <p style="
+                color: #334155;
+                font-size: 1rem;
+                font-weight: 600;
+              ">${{ item.product.price }}</p>
+            </div>
+            
+            <!-- Quantity -->
+            <div style="text-align: center;">
+              <span style="
+                color: #64748b;
+                font-size: 0.8rem;
+                display: block;
+                margin-bottom: 0.25rem;
+              ">Quantity</span>
+              <div style="
+                background: white;
+                border: 1px solid #e2e8f0;
+                border-radius: 6px;
+                padding: 0.5rem;
+                font-weight: 600;
+                color: #334155;
+                min-width: 60px;
+              ">{{ item.quantity }}</div>
+            </div>
+            
+            <!-- Subtotal -->
+            <div style="text-align: center;">
+              <span style="
+                color: #64748b;
+                font-size: 0.8rem;
+                display: block;
+                margin-bottom: 0.25rem;
+              ">Subtotal</span>
+              <div style="
+                font-size: 1.2rem;
+                font-weight: 700;
+                color: #334155;
+              ">${{ item.get_total_price }}</div>
+            </div>
+            
+            <!-- Remove Button -->
+            <div>
+              <form action="/cart/remove/{{ item.id }}/" method="post">
+                {% csrf_token %}
+                <button type="submit" style="
+                  background: #fef2f2;
+                  color: #dc2626;
+                  border: 1px solid #fecaca;
+                  border-radius: 6px;
+                  padding: 0.5rem;
+                  cursor: pointer;
+                  font-size: 1.2rem;
+                  width: 40px;
+                  height: 40px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  transition: all 0.2s ease;
+                " onmouseover="this.style.background='#fee2e2'; this.style.borderColor='#fca5a5';" 
+                   onmouseout="this.style.background='#fef2f2'; this.style.borderColor='#fecaca';" 
+                   title="Remove from cart">🗑️</button>
+              </form>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      
+      <!-- Cart Summary -->
+      <div style="
+        display: grid;
+        grid-template-columns: 1fr 400px;
+        gap: 2rem;
+        align-items: start;
+      ">
+        <!-- Continue Shopping -->
+        <div style="
+          background: white;
+          border-radius: 16px;
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+          padding: 2rem;
+        ">
+          <h3 style="
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 1rem;
+          ">Continue Shopping</h3>
+          <p style="
+            color: #64748b;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+          ">Discover more furniture pieces to complete your home setup.</p>
+          <a href="/shop/" style="
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border: 2px solid #334155;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            color: #334155;
+            transition: all 0.2s ease;
+          " onmouseover="this.style.background='#334155'; this.style.color='white';" 
+             onmouseout="this.style.background='transparent'; this.style.color='#334155';">
+            ← Back to Shop
+          </a>
+        </div>
+        
+        <!-- Order Summary -->
+        <div style="
+          background: white;
+          border-radius: 16px;
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+          padding: 2rem;
+          position: sticky;
+          top: 2rem;
+        ">
+          <h3 style="
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+          ">Order Summary</h3>
+          
+          <div style="margin-bottom: 1.5rem;">
+            <div style="
+              display: flex;
+              justify-content: space-between;
+              margin-bottom: 0.5rem;
+            ">
+              <span style="color: #64748b;">Items ({{ items|length }})</span>
+              <span style="color: #334155; font-weight: 500;">${{ total|floatformat:2 }}</span>
+            </div>
+            <div style="
+              display: flex;
+              justify-content: space-between;
+              margin-bottom: 0.5rem;
+            ">
+              <span style="color: #64748b;">Shipping</span>
+              <span style="color: #10b981; font-weight: 500;">Free</span>
+            </div>
+            <div style="
+              display: flex;
+              justify-content: space-between;
+              padding-top: 1rem;
+              border-top: 1px solid #e2e8f0;
+              font-size: 1.2rem;
+              font-weight: 700;
+            ">
+              <span style="color: #334155;">Total</span>
+              <span style="color: #334155;">${{ total|floatformat:2 }}</span>
+            </div>
+          </div>
+          
+          <button style="
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: #334155;
+            color: white;
+            transition: all 0.2s ease;
+            margin-bottom: 1rem;
+          " onmouseover="this.style.background='#1e293b'; this.style.transform='translateY(-1px)';" 
+             onmouseout="this.style.background='#334155'; this.style.transform='translateY(0)';">
+            Proceed to Checkout
+          </button>
+          
+          <div style="
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: #64748b;
+            font-size: 0.9rem;
+          ">
+            <span>🛡️</span>
+            <span>Secure checkout guaranteed</span>
+          </div>
+        </div>
+      </div>
+      
+    {% else %}
+      <!-- Empty Cart -->
+      <div style="
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        padding: 4rem 2rem;
+        text-align: center;
+      ">
+        <div style="
+          width: 120px;
+          height: 120px;
+          background: #f1f5f9;
+          border-radius: 50%;
+          margin: 0 auto 2rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 3rem;
+        ">🛒</div>
+        
+        <h2 style="
+          font-size: 1.8rem;
+          font-weight: 600;
+          color: #334155;
+          margin-bottom: 1rem;
+        ">Your cart is empty</h2>
+        
+        <p style="
+          color: #64748b;
+          font-size: 1.1rem;
+          margin-bottom: 2rem;
+          max-width: 400px;
+          margin-left: auto;
+          margin-right: auto;
+        ">Looks like you haven't added any items to your cart yet. Start shopping to fill it up!</p>
+        
+        <a href="/shop/" style="
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          padding: 1rem 2rem;
+          background: #334155;
+          color: white;
+          text-decoration: none;
+          border-radius: 8px;
+          font-weight: 600;
+          font-size: 1.1rem;
+          transition: all 0.2s ease;
+        " onmouseover="this.style.background='#1e293b'; this.style.transform='translateY(-1px)';" 
+           onmouseout="this.style.background='#334155'; this.style.transform='translateY(0)';">
+          🛍️ Start Shopping
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Mobile responsive styles -->
+<style>
+@media (max-width: 1024px) {
+  .cart-summary-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+  
+  .order-summary-sticky {
+    position: static !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .cart-item-grid {
+    grid-template-columns: 80px 1fr !important;
+    gap: 1rem !important;
+  }
+  
+  .cart-item-actions {
+    grid-column: 1 / -1 !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    margin-top: 1rem !important;
+    padding-top: 1rem !important;
+    border-top: 1px solid #e2e8f0 !important;
+  }
+}
+</style>
+{% endblock %}

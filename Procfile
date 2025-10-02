@@ -1,0 +1,1 @@
+web: gunicorn furnish.wsgi:application --log-file -

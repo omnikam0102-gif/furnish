@@ -1,0 +1,495 @@
+
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Home — HavenHome | Furniture that Everyone Loves{% endblock %}
+{% block content %}
+
+<!-- Modern Hero Section -->
+<section style="
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  padding: 2rem 0;
+  position: relative;
+  overflow: hidden;
+">
+  <div style="
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    width: 100%;
+  ">
+    <!-- Left Side - Text -->
+    <div style="display: flex; align-items: center; height: 100%;">
+      <div style="color: white;">
+        <h1 style="
+          font-size: 4rem;
+          font-weight: 700;
+          line-height: 1.1;
+          margin-bottom: 3rem;
+          color: white;
+          letter-spacing: -2px;
+        ">Furniture that<br>Everyone<br>Loves</h1>
+        
+        <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+          <a href="#featured" style="
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 140px;
+            border: none;
+            cursor: pointer;
+            background: #3498db;
+            color: white;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+            transition: all 0.3s ease;
+          " onmouseover="this.style.transform='translateY(-2px)'; this.style.background='#2980b9';" 
+             onmouseout="this.style.transform='translateY(0)'; this.style.background='#3498db';">Buy Now</a>
+          
+          <a href="/shop/" style="
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 140px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            background: transparent;
+            color: white;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+          " onmouseover="this.style.transform='translateY(-2px)'; this.style.background='rgba(255, 255, 255, 0.1)';" 
+             onmouseout="this.style.transform='translateY(0)'; this.style.background='transparent';">Explore</a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Right Side - Image -->
+    <div style="
+      position: relative;
+      height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    ">
+      <div style="
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      ">
+        <img src="{% static 'images/hero.jpg' %}" alt="Modern blue sofa with pillows" style="
+          max-width: 90%;
+          height: auto;
+          object-fit: contain;
+          border-radius: 20px;
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+          position: relative;
+          z-index: 2;
+        ">
+      </div>
+    </div>
+  </div>
+  
+  <!-- Mobile Responsive -->
+  <style>
+    @media (max-width: 1024px) {
+      .hero-container {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+        text-align: center !important;
+      }
+      .hero-title {
+        font-size: 3rem !important;
+      }
+      .hero-right {
+        height: 400px !important;
+      }
+    }
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.5rem !important;
+        margin-bottom: 2rem !important;
+      }
+      .hero-right {
+        height: 300px !important;
+      }
+    }
+  </style>
+</section>
+
+<!-- Modern About Section -->
+<section style="padding: 4rem 0; background: #f8fafc;">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+    <div style="
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+      align-items: start;
+      padding: 2rem 0;
+    ">
+      <!-- Left Side - About Content -->
+      <div style="
+        background: white;
+        padding: 2.5rem;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        height: fit-content;
+      ">
+        <h2 style="
+          font-size: 2.5rem;
+          font-weight: 700;
+          margin-bottom: 1.5rem;
+          color: #0f172a;
+          line-height: 1.2;
+        ">Who we are</h2>
+        <p style="
+          color: #475569;
+          line-height: 1.8;
+          font-size: 1.1rem;
+        ">Danish multinational conglomerate that designs and sells ready-to-assemble furniture, kitchen appliances, decoration, home accessories, among other useful goods and occasionally home services. Founded in Denmark in 1993 by 17-year-old HavenHome has been the world's largest furniture retailer since 2008.</p>
+      </div>
+      
+      <!-- Right Side - Products -->
+      <div style="
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      ">
+        <!-- Product 1 -->
+        <div style="
+          background: white;
+          border-radius: 16px;
+          padding: 1.5rem;
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+          text-align: center;
+          transition: transform 0.3s ease;
+        " onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 12px 40px rgba(0, 0, 0, 0.12)';" 
+           onmouseout="this.style.transform='translateY(0px)'; this.style.boxShadow='0 4px 20px rgba(0, 0, 0, 0.08)';">
+          <div style="
+            width: 100%;
+            height: 140px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            background: #f1f5f9;
+          ">
+            <img src="{% static 'images/armchair.jpg' %}" alt="Light blue chair" style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              transition: transform 0.3s ease;
+            ">
+          </div>
+          <p style="
+            font-size: 0.95rem;
+            color: #475569;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+          ">Light blue chair with wood</p>
+          <p style="
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #334155;
+          ">99$</p>
+        </div>
+        
+        <!-- Product 2 -->
+        <div style="
+          background: white;
+          border-radius: 16px;
+          padding: 1.5rem;
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+          text-align: center;
+          transition: transform 0.3s ease;
+        " onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 12px 40px rgba(0, 0, 0, 0.12)';" 
+           onmouseout="this.style.transform='translateY(0px)'; this.style.boxShadow='0 4px 20px rgba(0, 0, 0, 0.08)';">
+          <div style="
+            width: 100%;
+            height: 140px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            background: #f1f5f9;
+          ">
+            <img src="{% static 'images/dining-table.jpg' %}" alt="Light blue lamp" style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              transition: transform 0.3s ease;
+            ">
+          </div>
+          <p style="
+            font-size: 0.95rem;
+            color: #475569;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+          ">Light blue lamp with wood</p>
+          <p style="
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #334155;
+          ">35$</p>
+        </div>
+        
+        <!-- Product 3 -->
+        <div style="
+          background: white;
+          border-radius: 16px;
+          padding: 1.5rem;
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+          text-align: center;
+          transition: transform 0.3s ease;
+        " onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 12px 40px rgba(0, 0, 0, 0.12)';" 
+           onmouseout="this.style.transform='translateY(0px)'; this.style.boxShadow='0 4px 20px rgba(0, 0, 0, 0.08)';">
+          <div style="
+            width: 100%;
+            height: 140px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            background: #f1f5f9;
+          ">
+            <img src="{% static 'images/product-placeholder.jpg' %}" alt="Light blue pot" style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              transition: transform 0.3s ease;
+            ">
+          </div>
+          <p style="
+            font-size: 0.95rem;
+            color: #475569;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+          ">Light blue pot with wood</p>
+          <p style="
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #334155;
+          ">20$</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Mobile Responsive Styles -->
+  <style>
+    @media (max-width: 1024px) {
+      .about-grid-inline {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+      }
+      .about-products-inline {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+    }
+    @media (max-width: 768px) {
+      .about-content-inline {
+        padding: 1.5rem !important;
+      }
+      .about-title-inline {
+        font-size: 2rem !important;
+      }
+      .about-products-inline {
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+      }
+    }
+  </style>
+</section>
+
+<!-- Featured Products Section -->
+<section id="featured" style="background: white; padding: 4rem 0; border-top: 1px solid #e2e8f0;">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+    <!-- Section Header -->
+    <div style="text-align: center; margin-bottom: 3rem;">
+      <h2 style="
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: #0f172a;
+        font-weight: 700;
+      ">Featured Products</h2>
+      <p style="
+        font-size: 1.125rem;
+        color: #475569;
+        max-width: 600px;
+        margin: 0 auto;
+        line-height: 1.6;
+      ">Discover our most popular furniture pieces, carefully selected for their exceptional design and quality.</p>
+    </div>
+    
+    <!-- Products Grid -->
+    <div style="
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      padding: 2rem 0;
+    ">
+      {% for product in products %}
+      <article style="
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+        transition: all 0.3s ease;
+        border: 1px solid #e2e8f0;
+      " onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)';" 
+         onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)';">
+        <a href="/shop/{{ product.id }}/" style="text-decoration: none; color: inherit;">
+          <div style="
+            width: 100%;
+            height: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+          ">
+            {% if product.image %}
+              <img src="{{ product.image.url }}" alt="{{ product.name }}" style="
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.3s;
+              " onmouseover="this.style.transform='scale(1.05)';" onmouseout="this.style.transform='scale(1)';">
+            {% else %}
+              <img src="{% static 'images/product-placeholder.jpg' %}" alt="{{ product.name }}" style="
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.3s;
+              " onmouseover="this.style.transform='scale(1.05)';" onmouseout="this.style.transform='scale(1)';">
+            {% endif %}
+          </div>
+          <h3 style="
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+          ">{{ product.name }}</h3>
+          <p style="
+            color: #475569;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+          ">{{ product.description|truncatechars:80 }}</p>
+          <p style="
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 1rem;
+          ">${{ product.price }}</p>
+        </a>
+        <div style="margin-top: 1rem;">
+          {% if product.stock > 0 %}
+            <form action="/cart/add/{{ product.id }}/" method="post">
+              {% csrf_token %}
+              <button type="submit" style="
+                width: 100%;
+                padding: 0.75rem 1.5rem;
+                border: none;
+                border-radius: 8px;
+                font-size: 0.875rem;
+                font-weight: 500;
+                cursor: pointer;
+                background: #334155;
+                color: white;
+                transition: all 0.2s;
+              " onmouseover="this.style.background='#1e293b'; this.style.transform='translateY(-1px)';" 
+                 onmouseout="this.style.background='#334155'; this.style.transform='translateY(0)';">Add to Cart</button>
+            </form>
+          {% else %}
+            <button disabled style="
+              width: 100%;
+              padding: 0.75rem 1.5rem;
+              border: none;
+              border-radius: 8px;
+              font-size: 0.875rem;
+              font-weight: 500;
+              background: #ef4444;
+              color: white;
+              cursor: not-allowed;
+            ">Out of Stock</button>
+          {% endif %}
+        </div>
+      </article>
+      {% empty %}
+        <div style="grid-column: 1 / -1; text-align: center; padding: 2rem;">
+          <p style="color: #64748b; font-size: 1.125rem;">No products available at the moment.</p>
+          <p style="color: #94a3b8; margin-top: 0.5rem;">Check back soon for new arrivals!</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if collections %}
+<section class="section" style="background: var(--gray-50);">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Our Collections</h2>
+      <p class="section-subtitle">Explore our curated collections designed for every style and space.</p>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+      {% for collection in collections %}
+        <div style="background: white; border-radius: 12px; padding: 1.5rem; box-shadow: var(--shadow); text-align: center;">
+          {% if collection.image %}
+            <img src="{{ collection.image.url }}" alt="{{ collection.title }}" style="width: 100%; height: 200px; object-fit: cover; border-radius: var(--radius); margin-bottom: 1rem;">
+          {% else %}
+            <img src="{% static 'images/collection-placeholder.jpg' %}" alt="{{ collection.title }}" style="width: 100%; height: 200px; object-fit: cover; border-radius: var(--radius); margin-bottom: 1rem;">
+          {% endif %}
+          <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--gray-900);">{{ collection.title }}</h3>
+          <p style="color: var(--gray-600); margin-bottom: 1rem;">{{ collection.description|truncatechars:100 }}</p>
+          <a class="btn btn-secondary" href="/shop/?collection={{ collection.id }}">Explore Collection</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<style>
+/* Additional mobile responsive styles for the homepage */
+@media (max-width: 768px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .about-products {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .hero h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+  
+  .hero p {
+    font-size: 1rem;
+  }
+  
+  .hero .container > div {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+</style>
+{% endblock %}
